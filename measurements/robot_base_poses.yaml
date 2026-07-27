@@ -1,0 +1,48 @@
+# 坐标系：与 Isaac 世界平行；右臂 base_link 放在桌面高度
+#
+# 两层「底座」不要混用：
+#   - base_link（URDF / USD 根）：桌面固定底座中心，本文件 translation 指这里
+#   - CRP 运动学原点：J1∩J2，相对 base_link 沿 +Z 高 0.1401 m
+#     （URDF: J1_Joint z=0.0538 + J1 内交点 z=0.0863）
+# 手眼 / TOP / T_baseL_to_baseR 均相对 CRP 原点。
+#
+# XY 来自标定 T_baseL_to_baseR；Z 强制与右臂相同（同桌面，忽略标定 z≈-52 mm）
+
+frame: right_base_link
+units:
+  length: m
+  angle: deg
+
+# CRP(J1∩J2) 相对 URDF base_link
+crp_origin_offset_from_base_link_m:
+  x: 0.0
+  y: 0.0
+  z: 0.1401
+
+# 桌面高度（base_link.z）；CRP 世界 z = 本值 + 0.1401
+table_top_z: 0.1
+
+arm_base_separation_m: 0.614
+
+right_base:
+  x: 0.0
+  y: 0.0
+  z: 0.1          # base_link on table；CRP at z=0.2401
+  roll: 0
+  pitch: 0
+  yaw: 0
+
+left_base:
+  x: 0.0110
+  y: 0.6167
+  z: 0.1          # 与右臂同高（强制共面）
+  roll: 0
+  pitch: 0
+  yaw: 0
+
+crp_ip:
+  left: "192.168.0.100"
+  right: "192.168.0.101"
+gj_register:
+  left: 10
+  right: 20

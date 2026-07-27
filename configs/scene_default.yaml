@@ -1,0 +1,32 @@
+# 场景默认配置 — 引用 measurements/ 与 assets/
+# Isaac 环境实现时读取本文件
+
+sim:
+  fps: 16
+  device: cuda:0
+  headless: true
+
+paths:
+  robot_urdf_left: assets/robot/RC09-05_urdf.SLDASM/urdf/RC09-05_left.urdf
+  robot_urdf_right: assets/robot/RC09-05_urdf.SLDASM/urdf/RC09-05_right.urdf
+  robot_usd_left: assets/usd/robot/left_arm.usd
+  robot_usd_right: assets/usd/robot/right_arm.usd
+  props_dir: assets/props
+  workstation_dir: assets/workstation
+
+measurements:
+  robot_base_poses: measurements/robot_base_poses.yaml
+  camera_extrinsics: measurements/camera_extrinsics.yaml
+  joint_limits: measurements/joint_limits_from_data.yaml
+
+lerobot:
+  robot_type: crp_arm_dual
+  observation_state_dim: 18
+  action_dim: 14
+  image_keys:
+    top: {height: 480, width: 640}
+    left_wrist: {height: 480, width: 848}
+    right_wrist: {height: 480, width: 848}
+
+# 物体初始位姿 — 步骤 2/3 按任务填写（相对 right_base，米）
+props_initial_pose: {}

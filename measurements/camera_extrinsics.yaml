@@ -1,0 +1,70 @@
+# 相机外参 — 来自 lerobot hand-eye 标定
+# 单位：米。roll/pitch/yaw = Property Orient X/Y/Z（度），与 Isaac GUI 1:1。
+# 约定：内参 XYZ（R = Rx·Ry·Rz），由 preview_cameras.py 转换；勿与 Lab 外参 XYZ 混用。
+# convention: ros | opengl | world（与 CameraCfg.OffsetCfg 一致）。
+#
+# 坐标系约定（与 robot_base_poses.yaml 一致）
+#   - 世界 / right_base：与 Isaac /World 平行；右臂 base_link 放在 (0,0,0.1)（桌面）
+#   - CRP 运动学原点 = J1∩J2 = base_link + (0,0,0.1401)
+#   - TOP 标定相对 CRP；写入世界时 z 已加上 base_link_z + 0.1401
+#
+# 腕部
+#   - CRP TCP = J6 末端面圆心，与 J6_Link 轴向同向
+#   - 仿真 TCP 调试轴在 home(rpy≈-180,0,90) 下与世界平行（轴置换）
+#   - 腕摄 parent: TCP；xyz/rpy 按「世界平行调试轴」写入：
+#       t_dbg = R_tcp @ t_tcp_gl ,  R_dbg = R_tcp @ R_cam_gl
+#       （OpenCV→OpenGL：T_gl = T_cv @ diag(1,-1,-1)）
+#   - 真 TCP 系数值见各条目注释
+
+# 顶视 Orbbec Gemini 335 RGB（世界绝对位姿；来自 right_arm TOP 标定 + CRP 高度）
+top:
+  parent: world
+  x: -0.048277
+  y: 0.334994
+  z: 1.116131
+  roll: 2.4661
+  pitch: -18.9815
+  yaw: -86.7965
+  convention: opengl
+  width: 640
+  height: 480
+  device: orbbec_gemini_335
+  serial: "CP0BB53000A0"
+  intrinsic_matrix: [458.759, 0.0, 316.759, 0.0, 457.012, 247.430, 0.0, 0.0, 1.0]
+  clipping_range: [0.1, 10.0]
+
+# 左腕：left_arm_v1 手眼 2026-07-17 (std≈4.56mm) → 世界平行 TCP 调试轴
+left_wrist:
+  # 真 TCP 系: t=(0.0823,-0.0294,+0.0587), rpy≈(173.8, 23.9, -74.8)
+  parent: TCP
+  x: -0.02944
+  y: 0.08235
+  z: -0.05872
+  roll: -24.0309
+  pitch: -5.7015
+  yaw: 12.6696
+  convention: opengl
+  width: 848
+  height: 480
+  device: realsense_d405
+  serial: "218622273151"
+  intrinsic_matrix: [419.943, 0.0, 429.903, 0.0, 422.533, 232.497, 0.0, 0.0, 1.0]
+  clipping_range: [0.02, 5.0]
+
+right_wrist:
+  # 平移/姿态均按「与世界平行的 TCP 调试轴」系写入（home 下 TCP↔世界置换后的量）
+  # 真 TCP 系标定约为 t=(-0.0799,-0.0373,+0.0464), rpy≈(166.9,-21.6,57.9)
+  parent: TCP
+  x: -0.03730
+  y: -0.07993
+  z: -0.04637
+  roll: 22.0917
+  pitch: -12.1430
+  yaw: 152.8079
+  convention: opengl
+  width: 848
+  height: 480
+  device: realsense_d405
+  serial: "218622278121"
+  intrinsic_matrix: [414.445, 0.0, 428.915, 0.0, 416.995, 223.692, 0.0, 0.0, 1.0]
+  clipping_range: [0.02, 5.0]

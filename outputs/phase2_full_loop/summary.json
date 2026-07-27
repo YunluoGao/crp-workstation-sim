@@ -1,0 +1,27 @@
+{
+  "control_steps": 1200,
+  "fps": 16.0,
+  "n_action_steps": 30,
+  "chunk_size": 100,
+  "moved": true,
+  "max_delta_from_start_deg": {
+    "left": 8.242075443267822,
+    "right": 4.092715740203857
+  },
+  "final_state": {
+    "left_j1.pos": -9.502833366394043,
+    "left_j2.pos": 88.23248291015625,
+    "left_j3.pos": -5.630068778991699,
+    "left_j4.pos": 7.371954441070557,
+    "left_j5.pos": 0.0008334637386724353,
+    "left_j6.pos": 10.019449234008789,
+    "right_j1.pos": 1.1525834798812866,
+    "right_j2.pos": 87.4616928100586,
+    "right_j3.pos": 2.656459093093872,
+    "right_j4.pos": -0.2854369580745697,
+    "right_j5.pos": -0.0012655864702537656,
+    "right_j6.pos": -6.955968379974365
+  },
+  "video": "/home/crp/crp-workstation-sim/outputs/phase2_full_loop/rollout.mp4",
+  "video_frames": 1200
+}

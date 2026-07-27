@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<robot name="adapter_flange">
+  <!--
+    Mass properties integrated from the STL triangle mesh.
+    Material: aluminium, density = 2700 kg/m^3.
+    Source STL units: millimetres; URDF units: metres, kilograms, kg*m^2.
+  -->
+  <link name="adapter_flange_link">
+    <inertial>
+      <origin xyz="0.00012298 0.03836067 0.00182551" rpy="0 0 0"/>
+      <mass value="0.18603347"/>
+      <inertia
+        ixx="3.97352589e-04"
+        ixy="8.77756573e-07"
+        ixz="-6.57537849e-08"
+        iyy="4.29595290e-05"
+        iyz="4.57916257e-05"
+        izz="4.20269701e-04"/>
+    </inertial>
+
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="../meshes/adapter_flange.stl"
+              scale="0.001 0.001 0.001"/>
+      </geometry>
+      <material name="aluminium">
+        <color rgba="0.75 0.75 0.75 1"/>
+      </material>
+    </visual>
+
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="../meshes/adapter_flange.stl"
+              scale="0.001 0.001 0.001"/>
+      </geometry>
+    </collision>
+  </link>
+</robot>

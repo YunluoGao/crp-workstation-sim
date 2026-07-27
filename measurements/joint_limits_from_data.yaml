@@ -1,0 +1,34 @@
+# 从 LeRobot 数据集 stats 提取的初值（user/20260630_gyl_fixed_merged）
+# 用于 Isaac 关节限位初值；步骤 2 可结合 CRP 手册再收紧
+# 单位：关节为度；ui 为 0–255
+
+source_dataset:
+  repo_id: user/20260630_gyl_fixed_merged
+  path: ~/.cache/huggingface/lerobot/user/20260630_gyl_fixed_merged
+  total_frames: 59110
+
+joints_deg:
+  left_j1.pos: {min: -44.25, max: 3.26}
+  left_j2.pos: {min: 78.97, max: 97.31}
+  left_j3.pos: {min: -28.12, max: 26.21}
+  left_j4.pos: {min: -21.31, max: 24.93}
+  left_j5.pos: {min: -0.02, max: 0.01}
+  left_j6.pos: {min: -47.41, max: 101.82}
+  right_j1.pos: {min: -5.14, max: 30.07}
+  right_j2.pos: {min: 67.83, max: 96.94}
+  right_j3.pos: {min: -21.69, max: 12.84}
+  right_j4.pos: {min: -16.07, max: 27.96}
+  right_j5.pos: {min: -0.04, max: 0.05}
+  right_j6.pos: {min: -23.31, max: 14.32}
+
+gripper_ui:
+  left_ui50: {min: 0, max: 0, note: "dataset stats min=max=0; open may be underrepresented"}
+  left_ui57: {min: 0, max: 254}
+  left_ui58: {min: 0, max: 252}
+  right_ui50: {min: 0, max: 0, note: "see left_ui50"}
+  right_ui57: {min: 0, max: 255}
+  right_ui58: {min: 0, max: 235}
+
+action_ui50:
+  left_ui50: {typical_closed: 0, typical_open: 255, deploy_close_threshold: 100}
+  right_ui50: {typical_closed: 0, typical_open: 255, deploy_close_threshold: 100}

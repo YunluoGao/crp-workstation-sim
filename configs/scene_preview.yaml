@@ -1,0 +1,49 @@
+# CRP 工位预览场景
+# Isaac Sim Z-up，+X 朝零件侧，+Y 朝左臂
+# robots.translation = URDF base_link（桌面固定底座中心），桌面高度 z=0.1
+# CRP 运动学原点 (J1∩J2) = base_link + (0,0,0.1401) → 世界 z=0.2401
+# 标定 TOP / 双臂桥接相对 CRP；见 measurements/camera_extrinsics.yaml
+# props translation：STL/USD 参考点（底面中心）在世界坐标中的位置
+
+arm_base_separation_m: 0.614
+
+table:
+  size: [1.14, 1.58, 0.1]
+  center: [0.35, 0.312, 0.05]
+
+robots:
+  # base_link on table；左臂 XY 来自标定（CRP≈base_link XY），Z 与右臂相同
+  left:
+    usd: assets/usd/robot/left_arm.usd
+    translation: [0.0405, 0.6138, 0.1]
+    orientation: [1.0, 0.0, 0.0, 0.0]
+  right:
+    usd: assets/usd/robot/right_arm.usd
+    translation: [0.0, 0.0, 0.1]
+    orientation: [1.0, 0.0, 0.0, 0.0]
+
+props:
+  TOP_BASE:
+    usd: assets/usd/props/TOP_BASE/TOP_BASE.usd
+    translation: [0.451, 0.214, 0.1]
+    orientation: [1.0, 0.0, 0.0, 0.0]
+    note: "右前小白盘（近右臂）"
+  MID:
+    usd: assets/usd/props/MID/MID.usd
+    translation: [0.451, 0.372, 0.1]
+    orientation: [1.0, 0.0, 0.0, 0.0]
+    note: "中央黄盒"
+  TOP:
+    usd: assets/usd/props/TOP/TOP.usd
+    translation: [0.451, 0.214, 0.105]
+    orientation: [1.0, 0.0, 0.0, 0.0]
+    note: "工件（底面落 TOP_BASE 槽底 z=0.105）"
+  BOTTOM:
+    usd: assets/usd/props/BOTTOM/BOTTOM.usd
+    translation: [0.451, 0.581, 0.1]
+    orientation: [1.0, 0.0, 0.0, 0.0]
+    note: "左侧大底座（近左臂 +Y）"
+
+camera:
+  eye: [1.18, 1.01, 0.75]
+  target: [0.58, 0.31, 0.08]
